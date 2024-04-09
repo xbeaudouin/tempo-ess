@@ -52,7 +52,8 @@ def on_disconnect(client, userdata, rc):
     flagConntected = 0  
     loggerinfo("Broker disconnected.")
 
-client = mqtt.Client("clientdynTEMPO")
+##client = mqtt.Client("clientdynTEMPO")
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1)
 flagConntected = 0
 client.on_connect = on_connect
 client.on_message = on_message
