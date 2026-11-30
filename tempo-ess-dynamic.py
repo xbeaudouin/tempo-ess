@@ -180,13 +180,15 @@ if use_eco:
         loggerinfo("Demain tarif:  " + demaintarif + " ("+str(tomorrow)+")")
 
 else:
-    # Use EDF "API"
+    # The former EDF endpoint (searchTempoStore) no longer answers: free keyless API based on RTE data,
+    # mapped to the same TEMPO_* values. Documentation: https://jourtempo.fr/api/
     today=date.today()
-    resp = http.request("GET", "https://particulier.edf.fr/services/rest/referentiel/searchTempoStore?dateRelevant="+str(today.strftime("%Y-%m-%d")))
+    resp = http.request("GET", "https://jourtempo.fr/api/v1/tempo.json")
     if resp.status == 200:
         edfapi = json.loads(resp.data)
-        curcouleur = edfapi['couleurJourJ']
-        demaincouleur = edfapi['couleurJourJ1']
+        couleurs = {"bleu": "TEMPO_BLEU", "blanc": "TEMPO_BLANC", "rouge": "TEMPO_ROUGE"}
+        curcouleur = couleurs.get(edfapi['aujourdhui']['code'], "NON_DEFINI")
+        demaincouleur = couleurs.get(edfapi['demain']['code'], "NON_DEFINI")
 
         if curcouleur == "TEMPO_BLEU":
             today = 0
